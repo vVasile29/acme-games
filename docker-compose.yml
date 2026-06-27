@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  lobby:
+    build:
+      context: .
+      dockerfile: services/lobby/Dockerfile
+    ports:
+      - "9999:9999"
+    environment:
+      PORT: 9999
+      INTERNAL_AUTH_TOKEN: dev-token
+
+  game-hochstapler:
+    build:
+      context: .
+      dockerfile: services/game-hochstapler/Dockerfile
+    environment:
+      LOBBY_URL: http://lobby:9999
+      INTERNAL_AUTH_TOKEN: dev-token
+    depends_on:
+      - lobby

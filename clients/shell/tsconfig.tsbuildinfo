@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/gameRegistry.ts","./src/main.tsx","./src/socket.ts","./src/types.ts","./src/vite-env.d.ts","./src/screens/Home.tsx","./src/screens/Lobby.tsx"],"version":"5.9.3"}
