@@ -9,22 +9,37 @@ packages/types/                Shared protocol types (lobby ↔ game server)
 packages/game-client-interface/  Game plugin interface (React components + state handler)
 services/lobby/                Generic lobby server (Socket.IO, room/player management)
 services/game-hochstapler/     Hochstapler game server (connects to lobby)
+services/game-click-race/      Click Race sample game server (connects to lobby)
 clients/shell/                 Main React app (lobby UI + game screen loader)
 clients/game-hochstapler/      Hochstapler React screens (npm package consumed by shell)
+clients/game-click-race/       Click Race React screens (npm package consumed by shell)
 ```
 
 ## Quick Start
+
+Install dependencies from the repository root first:
+
+```bash
+npm install
+```
+
+Run each dev server in its own terminal:
 
 ```bash
 # Terminal 1 — Lobby server
 cd services/lobby && npm run dev
 
-# Terminal 2 — Game server
+# Terminal 2 — Hochstapler game server
 cd services/game-hochstapler && npm run dev
 
-# Terminal 3 — Client shell
+# Terminal 3 — Click Race game server
+cd services/game-click-race && npm run dev
+
+# Terminal 4 — Client shell
 cd clients/shell && npm run dev -- --host
 ```
+
+Open the shell URL printed by Vite, usually `http://localhost:5173/`. The lobby server runs on `http://localhost:9999` for Socket.IO/API traffic, so visiting that port directly may return `404` in dev.
 
 ## Docker
 
